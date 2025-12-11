@@ -1,16 +1,37 @@
-# 1. Entrar na pasta do projeto
-cd Diabetes
+ Predição de Diabetes
 
-# 2. Ativar o ambiente virtual
+Sistema simples para prever risco de diabetes usando Machine Learning.
+O projeto é dividido em **Backend** (API Flask) e **Frontend** (Streamlit).
+
+## Como rodar
+
+### 1. Configuração (Primeira vez)
+Abra o terminal na pasta `Diabetes` e execute:
+
+```powershell
+# Ativar ambiente virtual
 .\.venv\Scripts\Activate
 
-# 3. Instalar dependências (usando python -m pip para evitar o erro)
+# Instalar bibliotecas
 python -m pip install -r requirements.txt
-# 4. Treinar o modelo (Garantir que o arquivo .pkl existe)
+
+# Gerar o modelo de IA
 python scripts/train_and_save_model.py
-# 5. Rodar o Backend (API)
- python app_backend/api.py
- # 6. Rodar o Frontend (Em um NOVO terminal) precisa um segundo terminal
- cd Diabetes
+```
+
+### 2. Executar
+Você vai precisar de **dois terminais** abertos ao mesmo tempo.
+
+**Terminal 1: API (Backend)**
+```powershell
+.\.venv\Scripts\Activate
+python app_backend/api.py
+```
+*Deixe rodando. Vai aparecer: `Running on http://127.0.0.1:5000`*
+
+**Terminal 2: Interface (Frontend)**
+```powershell
 .\.venv\Scripts\Activate
 streamlit run app_frontend/streamlit_app.py
+```
+*Isso vai abrir o navegador automaticamente.*
